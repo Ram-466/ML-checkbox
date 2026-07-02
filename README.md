@@ -1,40 +1,25 @@
 # Build path — roadmap tracker
 
-A single-file roadmap for going from zero to a machine learning engineer or software engineer job. Progress checkboxes save automatically in your browser.
+An interactive, single-file roadmap for going from zero programming experience to a **Machine Learning Engineer** or **Software Engineer** job. It's a static website — no backend, no database, no build step — just one HTML file you can open locally or host for free on GitHub Pages.
 
-## Put it online with GitHub Pages (free, ~5 minutes)
+## What it is
 
-1. Go to [github.com/new](https://github.com/new) and create a repository (e.g. `roadmap`). Public, no need to add a README/gitignore — you already have files.
-2. On your computer, in the folder with `index.html`, run:
-   ```bash
-   git init
-   git add index.html README.md
-   git commit -m "Add roadmap"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/roadmap.git
-   git push -u origin main
-   ```
-   (No git installed? On GitHub, open your new repo → "Add file" → "Upload files" → drag in `index.html` → commit.)
-3. On GitHub, open the repo → **Settings** → **Pages** (left sidebar).
-4. Under "Build and deployment", set **Source** to `Deploy from a branch`, **Branch** to `main` / `root`, then **Save**.
-5. Wait ~1 minute, refresh the page — GitHub shows your live URL, something like:
-   `https://YOUR-USERNAME.github.io/roadmap/`
+The roadmap is organized into four stages:
 
-That's it — bookmark that URL and it's your live tracker.
+1. **Foundations** (shared) — Python, Git & the command line, data structures & algorithms, math, and CS fundamentals. Both career paths need these.
+2. **Choose a path, then go deeper** — the roadmap splits into two side-by-side tracks:
+   - **Software Engineer** — web dev, backend dev, engineering practices, system design, interview prep
+   - **Machine Learning Engineer** — Python for data science, ML fundamentals, deep learning, MLOps, interview prep
+3. **Get hired** (shared) — building a portfolio and running the actual job search.
 
-## How progress storage works
+Each stage is made up of topic cards. Click a card to open a checklist of everything to learn within that topic.
 
-Checkboxes save to your browser's `localStorage`, keyed to that specific site. That means:
-- Progress persists across visits, as long as you use the same browser on the same device and don't clear site data.
-- It does **not** sync across devices or browsers on its own.
-- Use the **Export backup** button any time to download a `roadmap-progress.json` file, and **Import backup** to load it back in — on this device or a new one. Worth doing occasionally, and especially before switching machines.
+## How it works
 
-## Updating the roadmap later
+- **Click any topic card** on the main page to open a side panel with a detailed checklist of subtopics.
+- **Check items off** as you learn them. Each card shows a live progress bar and a status dot (gray = not started, orange = in progress, green = done), and the header shows your overall percentage across the whole roadmap.
+- **Progress saves automatically** in your browser (`localStorage`), so it's still there the next time you open the site.
+- **Export backup** downloads your progress as a `roadmap-progress.json` file — useful before switching browsers or devices. **Import backup** loads it back in.
+- **Reset progress** clears everything and starts over, with a confirmation prompt first.
 
-Edit `index.html` directly (all the topics live in the `TOPICS` array near the bottom, in plain JavaScript), then:
-```bash
-git add index.html
-git commit -m "Update roadmap"
-git push
-```
-GitHub Pages redeploys automatically within a minute or two.
+Since it's a single HTML file with the roadmap content defined in plain JavaScript, it's easy to edit.
