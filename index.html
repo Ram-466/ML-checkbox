@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Path — ML &amp; SWE Roadmap</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#0A1929;
+  --bg-2:#0D2032;
+  --panel:#0F2438;
+  --panel-2:#122A42;
+  --border:#1E3A54;
+  --border-soft:#16304a;
+  --grid:rgba(148,190,230,0.05);
+  --accent:#FF9F45;
+  --accent-dim:#7a5230;
+  --cyan:#57C7FF;
+  --success:#4ADE80;
+  --success-dim:#1f4a34;
+  --text:#E7EEF5;
+  --text-dim:#8FA6BC;
+  --text-faint:#5C7188;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:34px 34px;
+  min-height:100vh;
+}
+
+::selection{background:var(--accent);color:#1a0f00;}
+
+a{color:var(--cyan);}
+
+/* header */
+header{
+  position:sticky; top:0; z-index:40;
+  background:rgba(10,25,41,0.9);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  padding:18px 28px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  flex-wrap:wrap;
+}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand-mark{
+  width:34px;height:34px;border:1px solid var(--accent);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);
+  position:relative;
+}
+.brand-mark::before,.brand-mark::after{
+  content:'';position:absolute;width:5px;height:5px;border:1px solid var(--accent);
+}
+.brand-mark::before{top:-3px;left:-3px;border-right:none;border-bottom:none;}
+.brand-mark::after{bottom:-3px;right:-3px;border-left:none;border-top:none;}
+.brand h1{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin:0;letter-spacing:0.2px;}
+.brand p{margin:0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-faint);letter-spacing:0.5px;text-transform:uppercase;}
+
+.overall{display:flex;align-items:center;gap:14px;}
+.overall-meter{
+  width:170px;height:8px;background:var(--panel-2);border:1px solid var(--border);border-radius:2px;overflow:hidden;
+  display:flex;
+}
+.overall-meter-seg{height:100%;background:var(--border-soft);flex:1;border-right:1px solid var(--bg);}
+.overall-meter-seg:last-child{border-right:none;}
+.overall-meter-seg.on{background:var(--accent);}
+.overall-text{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-dim);white-space:nowrap;}
+.overall-text b{color:var(--accent);font-weight:600;}
+.reset-btn{
+  background:none;border:1px solid var(--border);color:var(--text-faint);
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:6px 10px;border-radius:3px;
+  cursor:pointer;letter-spacing:0.5px;text-transform:uppercase;
+}
+.reset-btn:hover{border-color:var(--text-faint);color:var(--text-dim);}
+
+/* intro */
+.intro{max-width:900px;margin:44px auto 8px;padding:0 28px;}
+.intro .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin:0 0 10px;}
+.intro h2{font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:1.25;font-weight:600;margin:0 0 14px;max-width:680px;}
+.intro p{color:var(--text-dim);font-size:15px;line-height:1.65;max-width:620px;margin:0 0 6px;}
+.intro .note{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-faint);margin-top:18px;border-left:2px solid var(--border-soft);padding-left:12px;}
+
+/* main */
+main{max-width:1180px;margin:0 auto;padding:40px 28px 100px;}
+
+.stage{margin-bottom:6px;}
+.stage-label{
+  display:flex;align-items:baseline;gap:10px;margin:56px 0 22px;
+}
+.stage-label .num{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);
+  border:1px solid var(--accent-dim);padding:3px 8px;border-radius:2px;letter-spacing:1px;
+}
+.stage-label h3{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin:0;}
+.stage-label span.sub{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-faint);}
+.stage:first-of-type .stage-label{margin-top:0;}
+
+.connector{
+  height:34px;position:relative;margin:0 0 -6px;
+}
+.connector svg{width:100%;height:100%;display:block;}
+
+.track-row{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:14px;
+}
+.track-row.two{grid-template-columns:repeat(2,1fr);}
+
+.dual-track{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+.track-col-header{
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.track-col-header .dot{width:7px;height:7px;border-radius:50%;}
+.track-col.swe .dot{background:var(--cyan);}
+.track-col.ml .dot{background:var(--accent);}
+.track-col{display:flex;flex-direction:column;gap:14px;}
+
+/* card */
+.topic-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:16px 16px 14px;
+  text-align:left;
+  cursor:pointer;
+  position:relative;
+  font-family:inherit;
+  color:var(--text);
+  display:flex;flex-direction:column;gap:10px;
+  transition:border-color .15s ease, transform .1s ease, background .15s ease;
+}
+.topic-card:hover{border-color:var(--accent-dim);background:var(--panel-2);}
+.topic-card:active{transform:scale(0.99);}
+.topic-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+.topic-card::before,.topic-card::after{
+  content:'';position:absolute;width:8px;height:8px;
+  border-color:var(--border-soft);border-style:solid;
+}
+.topic-card::before{top:-1px;left:-1px;border-width:1px 0 0 1px;}
+.topic-card::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0;}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;}
+.pin{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-faint);letter-spacing:1px;}
+.led{width:8px;height:8px;border-radius:50%;background:var(--text-faint);flex-shrink:0;}
+.led.partial{background:var(--accent);}
+.led.done{background:var(--success);}
+
+.topic-card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;margin:0;line-height:1.35;}
+.topic-card p{font-size:12.5px;color:var(--text-dim);margin:0;line-height:1.5;flex-grow:1;}
+
+.card-bottom{display:flex;align-items:center;gap:8px;margin-top:2px;}
+.card-bar{flex-grow:1;height:4px;background:var(--panel-2);border:1px solid var(--border-soft);border-radius:2px;overflow:hidden;}
+.card-bar-fill{height:100%;background:var(--accent);width:0%;transition:width .3s ease;}
+.card-bar-fill.done{background:var(--success);}
+.card-pct{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--text-faint);min-width:30px;text-align:right;}
+
+@media (max-width:880px){
+  .track-row{grid-template-columns:repeat(2,1fr);}
+  .dual-track{grid-template-columns:1fr;gap:14px;}
+  .track-row.two{grid-template-columns:1fr;}
+}
+@media (max-width:520px){
+  .track-row{grid-template-columns:1fr;}
+  .overall{width:100%;justify-content:space-between;}
+  header{padding:14px 18px;}
+  .intro{padding:0 18px;margin-top:28px;}
+  .intro h2{font-size:24px;}
+  main{padding:28px 18px 80px;}
+}
+
+/* panel */
+.scrim{
+  position:fixed;inset:0;background:rgba(5,13,22,0.7);z-index:100;
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.scrim.open{opacity:1;pointer-events:auto;}
+
+.panel{
+  position:fixed;top:0;right:-440px;width:420px;max-width:92vw;height:100%;
+  background:var(--bg-2);border-left:1px solid var(--border);z-index:101;
+  transition:right .25s ease;display:flex;flex-direction:column;
+}
+.panel.open{right:0;}
+
+.panel-head{padding:22px 24px 18px;border-bottom:1px solid var(--border);}
+.panel-head .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.panel-close{
+  background:none;border:1px solid var(--border);color:var(--text-dim);
+  width:28px;height:28px;border-radius:4px;cursor:pointer;flex-shrink:0;
+  font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1;
+}
+.panel-close:hover{border-color:var(--text-dim);color:var(--text);}
+.panel-head .track-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text-faint);margin:0 0 8px;
+}
+.panel-head h2{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;margin:0 0 8px;}
+.panel-head p{font-size:13px;color:var(--text-dim);line-height:1.55;margin:0 0 16px;}
+
+.panel-progress{display:flex;align-items:center;gap:10px;}
+.panel-bar{flex-grow:1;height:6px;background:var(--panel-2);border:1px solid var(--border-soft);border-radius:3px;overflow:hidden;}
+.panel-bar-fill{height:100%;background:var(--accent);width:0%;transition:width .3s ease;}
+.panel-bar-fill.done{background:var(--success);}
+.panel-progress-text{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-dim);white-space:nowrap;}
+
+.panel-body{padding:10px 24px 24px;overflow-y:auto;flex-grow:1;}
+.subtopic{
+  display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-soft);
+  cursor:pointer;
+}
+.subtopic:last-child{border-bottom:none;}
+.subtopic input{margin-top:2px;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0;cursor:pointer;}
+.subtopic label{font-size:13.5px;line-height:1.5;color:var(--text);cursor:pointer;}
+.subtopic.checked label{color:var(--text-faint);text-decoration:line-through;text-decoration-color:var(--border-soft);}
+
+.panel-footer{padding:16px 24px 22px;border-top:1px solid var(--border);}
+.panel-footer p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-faint);margin:0;line-height:1.6;}
+
+@media (max-width:520px){ .panel{width:100%;max-width:100%;right:-100%;} }
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+</style>
+</head>
+<body>
+
+<h1 class="sr-only">An interactive roadmap for becoming a machine learning engineer or software engineer from scratch, with progress tracking that saves automatically.</h1>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">ML/SWE</div>
+    <div>
+      <h1>Build path</h1>
+      <p>Zero to hired · engineering roadmap</p>
+    </div>
+  </div>
+  <div class="overall">
+    <div class="overall-meter" id="overallMeter"></div>
+    <div class="overall-text" id="overallText"><b>0%</b> mapped</div>
+    <button class="reset-btn" id="exportBtn">Export backup</button>
+    <button class="reset-btn" id="importBtn">Import backup</button>
+    <input type="file" id="importInput" accept="application/json" style="display:none;">
+    <button class="reset-btn" id="resetBtn">Reset progress</button>
+  </div>
+</header>
+
+<div class="intro">
+  <p class="eyebrow">Stage 01 → 04</p>
+  <h2>One shared foundation. Two paths forward: software engineer or ML engineer.</h2>
+  <p>Click any topic below to open its checklist. Check items off as you learn them — your progress saves automatically and is tied to this browser.</p>
+  <p class="note">You don't need to finish a stage before peeking ahead, but the order is the order for a reason: each stage assumes the last one is mostly done. Progress is saved in this browser — use "Export backup" occasionally, especially before switching devices or browsers.</p>
+</div>
+
+<main id="main"></main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true">
+  <div class="panel-head">
+    <div class="row">
+      <div>
+        <p class="track-tag" id="panelTag">Track</p>
+        <h2 id="panelTitle">Topic</h2>
+      </div>
+      <button class="panel-close" id="panelClose" aria-label="Close panel">✕</button>
+    </div>
+    <p id="panelDesc">Description</p>
+    <div class="panel-progress">
+      <div class="panel-bar"><div class="panel-bar-fill" id="panelBarFill"></div></div>
+      <div class="panel-progress-text" id="panelPct">0 / 0</div>
+    </div>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="panel-footer">
+    <p>Tip: pair each topic with one small project before checking it fully done — building beats reading.</p>
+  </div>
+</aside>
+
+<script>
+const TOPICS = [
+  {id:'t01', stage:1, track:'shared', title:'Programming fundamentals (Python)', tagline:'The language you\'ll write everything else in.',
+    subs:['Variables, data types & operators','Control flow: if/else, loops','Functions, arguments & scope','Core data structures: lists, dicts, sets, tuples','Reading & writing files','Errors & exception handling','Classes and basic OOP','Solve 30+ beginner exercises (e.g. on Exercism or HackerRank)']},
+  {id:'t02', stage:1, track:'shared', title:'Git, GitHub & the command line', tagline:'How real engineers save, share and roll back work.',
+    subs:['Shell basics: navigating, moving, editing files','git init, add, commit, log','Branching & merging','Pushing to and pulling from GitHub','Opening a pull request & reading a code review','Writing a .gitignore and a decent README']},
+  {id:'t03', stage:1, track:'shared', title:'Data structures & algorithms', tagline:'The vocabulary every technical interview speaks.',
+    subs:['Big-O notation & complexity analysis','Arrays & strings','Linked lists','Stacks & queues','Hash maps','Trees & binary search trees','Graphs: BFS & DFS','Sorting algorithms','Recursion & dynamic programming basics','100+ practice problems on a site like LeetCode']},
+  {id:'t04', stage:1, track:'shared', title:'Math foundations', tagline:'The shared language behind ML and behind good engineering judgment.',
+    subs:['Linear algebra: vectors, matrices, matrix multiplication','Calculus: derivatives, gradients, the chain rule','Probability theory basics','Statistics: mean, variance, distributions','Discrete math basics (sets, logic, combinatorics)']},
+  {id:'t05', stage:1, track:'shared', title:'Computer science fundamentals', tagline:'What\'s actually happening under your code.',
+    subs:['How memory & the CPU work, at a high level','Operating systems: processes, threads, concurrency basics','Networking: HTTP, TCP/IP, DNS','Databases & SQL basics','Basic security concepts: auth, encryption, common vulnerabilities']},
+
+  {id:'t06s', stage:2, track:'swe', title:'Web development basics', tagline:'Ship something a browser can open.',
+    subs:['HTML & CSS fundamentals','JavaScript fundamentals','DOM manipulation & events','Responsive layout','A frontend framework, e.g. React basics','Calling APIs with fetch/AJAX']},
+  {id:'t07s', stage:2, track:'swe', title:'Backend development', tagline:'Where the logic and the data live.',
+    subs:['REST API design principles','Build APIs with Flask, Django, Express or FastAPI','Authentication & authorization','Relational databases (PostgreSQL/MySQL) & ORMs','NoSQL basics: MongoDB or Redis','Caching fundamentals']},
+  {id:'t08s', stage:2, track:'swe', title:'Software engineering practices', tagline:'The habits that separate hobby code from production code.',
+    subs:['Unit testing & test-driven development','Debugging techniques & tools','Code review & clean code principles','CI/CD basics','Docker & containers 101','Agile / Scrum basics']},
+
+  {id:'t06m', stage:2, track:'ml', title:'Python for data science', tagline:'The toolkit every ML workflow starts with.',
+    subs:['NumPy fundamentals','Pandas for data manipulation','Data visualization with Matplotlib/Seaborn','Data cleaning & preprocessing','Working in Jupyter notebooks']},
+  {id:'t07m', stage:2, track:'ml', title:'Machine learning fundamentals', tagline:'Where a model starts learning from data.',
+    subs:['Supervised learning: regression & classification','Unsupervised learning: clustering & PCA','Model evaluation & metrics','Overfitting, regularization & cross-validation','Feature engineering','Hands-on projects with scikit-learn']},
+  {id:'t08m', stage:2, track:'ml', title:'Deep learning', tagline:'Neural networks, and the architectures built on them.',
+    subs:['Neural network basics & backpropagation','PyTorch or TensorFlow fundamentals','CNNs for computer vision','RNNs & LSTMs for sequence data','Transformers & attention, at a conceptual level','Transfer learning']},
+
+  {id:'t09s', stage:3, track:'swe', title:'System design', tagline:'How you design software that survives real traffic.',
+    subs:['Scalability basics: load balancing, caching','Database design & sharding','Microservices vs. monoliths','Message queues: Kafka or RabbitMQ, conceptually','Design common systems: URL shortener, chat app, feed','Practice system design interview questions']},
+  {id:'t10s', stage:3, track:'swe', title:'SWE interview prep', tagline:'Turn everything above into an offer.',
+    subs:['200+ LeetCode-style practice problems','Timed mock interviews','Behavioral prep with the STAR method','Resume tailored to software engineering roles','Practice a take-home project end to end']},
+
+  {id:'t09m', stage:3, track:'ml', title:'MLOps & deployment', tagline:'Getting a model out of the notebook and into production.',
+    subs:['Serving models with Flask/FastAPI or TorchServe','Docker for ML applications','Cloud basics: AWS, GCP or Azure','Experiment tracking with MLflow or Weights & Biases','Model monitoring & retraining','CI/CD for ML pipelines']},
+  {id:'t10m', stage:3, track:'ml', title:'ML interview prep', tagline:'Turn everything above into an offer.',
+    subs:['Review core ML theory questions','Coding practice: Python plus DSA','ML system design (e.g. recommender systems)','Practice a case study or take-home','Resume tailored to ML roles','A portfolio of 2-3 strong ML projects']},
+
+  {id:'t11', stage:4, track:'shared', title:'Projects & portfolio', tagline:'Proof beats a bullet point on a resume.',
+    subs:['Build 3–5 end-to-end projects','Host code on GitHub with clear READMEs','Deploy at least one project live','Write 1-2 technical blog posts about what you built','Make a small open-source contribution']},
+  {id:'t12', stage:4, track:'shared', title:'Job search & interview readiness', tagline:'The last mile, and often the slowest one.',
+    subs:['Resume & LinkedIn optimization','Networking & asking for referrals','Applying strategically, not just widely','Mock interviews with feedback','Basic salary negotiation']},
+];
+
+const STORAGE_KEY = 'roadmap-progress-v1';
+let progress = {};
+
+function connectorSVG(kind){
+  if(kind==='split'){
+    return `<svg viewBox="0 0 100 34" preserveAspectRatio="none"><line x1="50" y1="0" x2="50" y2="10" stroke="var(--border)" stroke-width="0.5"/><line x1="50" y1="10" x2="14" y2="34" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2"/><line x1="50" y1="10" x2="86" y2="34" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2"/><circle cx="50" cy="10" r="1.6" fill="var(--accent)"/></svg>`;
+  }
+  return `<svg viewBox="0 0 100 34" preserveAspectRatio="none"><line x1="50" y1="14" x2="14" y2="0" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2"/><line x1="50" y1="14" x2="86" y2="0" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2"/><line x1="50" y1="14" x2="50" y2="34" stroke="var(--border)" stroke-width="0.5"/><circle cx="50" cy="14" r="1.6" fill="var(--accent)"/></svg>`;
+}
+
+function topicPct(t){
+  const done = (progress[t.id]||[]).length;
+  return t.subs.length ? Math.round((done/t.subs.length)*100) : 0;
+}
+
+function cardHTML(t, pin){
+  const pct = topicPct(t);
+  const ledClass = pct===100?'done':(pct>0?'partial':'');
+  const barClass = pct===100?'done':'';
+  return `<button class="topic-card" data-id="${t.id}">
+    <div class="card-top"><span class="pin">${pin}</span><span class="led ${ledClass}" id="led-${t.id}"></span></div>
+    <h4>${t.title}</h4>
+    <p>${t.tagline}</p>
+    <div class="card-bottom">
+      <div class="card-bar"><div class="card-bar-fill ${barClass}" id="fill-${t.id}" style="width:${pct}%"></div></div>
+      <span class="card-pct" id="pct-${t.id}">${pct}%</span>
+    </div>
+  </button>`;
+}
+
+function render(){
+  const s1 = TOPICS.filter(t=>t.stage===1);
+  const s2swe = TOPICS.filter(t=>t.stage===2&&t.track==='swe');
+  const s2ml = TOPICS.filter(t=>t.stage===2&&t.track==='ml');
+  const s3swe = TOPICS.filter(t=>t.stage===3&&t.track==='swe');
+  const s3ml = TOPICS.filter(t=>t.stage===3&&t.track==='ml');
+  const s4 = TOPICS.filter(t=>t.stage===4);
+
+  let pin=1;
+  const pins={};
+  TOPICS.forEach(t=>{pins[t.id]=String(pin++).padStart(2,'0');});
+
+  const html = `
+  <div class="stage">
+    <div class="stage-label"><span class="num">01</span><h3>Foundations</h3><span class="sub">shared by both paths</span></div>
+    <div class="track-row">${s1.map(t=>cardHTML(t,pins[t.id])).join('')}</div>
+  </div>
+
+  <div class="connector">${connectorSVG('split')}</div>
+
+  <div class="stage">
+    <div class="stage-label"><span class="num">02–03</span><h3>Choose a path, then go deeper</h3><span class="sub">pick one, or run both in parallel</span></div>
+    <div class="dual-track">
+      <div class="track-col swe">
+        <div class="track-col-header"><span class="dot"></span>Software engineer</div>
+        <div class="track-row two">${s2swe.map(t=>cardHTML(t,pins[t.id])).join('')}</div>
+        <div class="track-row two" style="margin-top:14px;">${s3swe.map(t=>cardHTML(t,pins[t.id])).join('')}</div>
+      </div>
+      <div class="track-col ml">
+        <div class="track-col-header"><span class="dot"></span>Machine learning engineer</div>
+        <div class="track-row two">${s2ml.map(t=>cardHTML(t,pins[t.id])).join('')}</div>
+        <div class="track-row two" style="margin-top:14px;">${s3ml.map(t=>cardHTML(t,pins[t.id])).join('')}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="connector">${connectorSVG('merge')}</div>
+
+  <div class="stage">
+    <div class="stage-label"><span class="num">04</span><h3>Get hired</h3><span class="sub">shared by both paths</span></div>
+    <div class="track-row two">${s4.map(t=>cardHTML(t,pins[t.id])).join('')}</div>
+  </div>`;
+
+  document.getElementById('main').innerHTML = html;
+  document.querySelectorAll('.topic-card').forEach(card=>{
+    card.addEventListener('click', ()=>openPanel(card.dataset.id));
+  });
+  updateOverall();
+}
+
+function updateOverall(){
+  let totalSubs=0, doneSubs=0;
+  TOPICS.forEach(t=>{ totalSubs+=t.subs.length; doneSubs+=(progress[t.id]||[]).length; });
+  const pct = totalSubs? Math.round((doneSubs/totalSubs)*100) : 0;
+  document.getElementById('overallText').innerHTML = `<b>${pct}%</b> mapped`;
+  const meter = document.getElementById('overallMeter');
+  const segs = 20;
+  const on = Math.round((pct/100)*segs);
+  meter.innerHTML = Array.from({length:segs},(_,i)=>`<div class="overall-meter-seg ${i<on?'on':''}"></div>`).join('');
+}
+
+function updateCard(id){
+  const t = TOPICS.find(x=>x.id===id);
+  const pct = topicPct(t);
+  const fill = document.getElementById(`fill-${id}`);
+  const pctEl = document.getElementById(`pct-${id}`);
+  const led = document.getElementById(`led-${id}`);
+  if(fill){ fill.style.width = pct+'%'; fill.classList.toggle('done', pct===100); }
+  if(pctEl){ pctEl.textContent = pct+'%'; }
+  if(led){ led.classList.toggle('partial', pct>0 && pct<100); led.classList.toggle('done', pct===100); }
+  updateOverall();
+}
+
+let currentId = null;
+
+function openPanel(id){
+  currentId = id;
+  const t = TOPICS.find(x=>x.id===id);
+  const tagMap = {shared:'Shared foundation', swe:'Software engineer track', ml:'ML engineer track'};
+  document.getElementById('panelTag').textContent = tagMap[t.track];
+  document.getElementById('panelTitle').textContent = t.title;
+  document.getElementById('panelDesc').textContent = t.tagline;
+
+  const checked = new Set(progress[id]||[]);
+  const body = t.subs.map((s,i)=>{
+    const isChecked = checked.has(i);
+    return `<div class="subtopic ${isChecked?'checked':''}" data-idx="${i}">
+      <input type="checkbox" id="sub-${id}-${i}" ${isChecked?'checked':''}>
+      <label for="sub-${id}-${i}">${s}</label>
+    </div>`;
+  }).join('');
+  document.getElementById('panelBody').innerHTML = body;
+
+  document.querySelectorAll('#panelBody .subtopic').forEach(row=>{
+    row.addEventListener('click',(e)=>{
+      if(e.target.tagName!=='INPUT'){
+        const cb = row.querySelector('input');
+        cb.checked = !cb.checked;
+      }
+      toggleSub(id, parseInt(row.dataset.idx), row.querySelector('input').checked);
+      row.classList.toggle('checked', row.querySelector('input').checked);
+    });
+  });
+
+  updatePanelProgress(t);
+  document.getElementById('panel').classList.add('open');
+  document.getElementById('scrim').classList.add('open');
+  document.getElementById('panel').setAttribute('aria-hidden','false');
+}
+
+function updatePanelProgress(t){
+  const done = (progress[t.id]||[]).length;
+  const total = t.subs.length;
+  const pct = total? Math.round((done/total)*100) : 0;
+  document.getElementById('panelPct').textContent = `${done} / ${total}`;
+  const fill = document.getElementById('panelBarFill');
+  fill.style.width = pct+'%';
+  fill.classList.toggle('done', pct===100);
+}
+
+function closePanel(){
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('scrim').classList.remove('open');
+  document.getElementById('panel').setAttribute('aria-hidden','true');
+  currentId = null;
+}
+
+async function toggleSub(id, idx, isChecked){
+  const set = new Set(progress[id]||[]);
+  if(isChecked) set.add(idx); else set.delete(idx);
+  progress[id] = Array.from(set).sort((a,b)=>a-b);
+  updateCard(id);
+  const t = TOPICS.find(x=>x.id===id);
+  updatePanelProgress(t);
+  await saveProgress();
+}
+
+async function saveProgress(){
+  try{
+    localStorage.setItem('roadmap-progress-v1', JSON.stringify(progress));
+  }catch(e){
+    console.error('Could not save progress', e);
+  }
+}
+
+async function loadProgress(){
+  try{
+    const raw = localStorage.getItem('roadmap-progress-v1');
+    progress = raw ? JSON.parse(raw) : {};
+  }catch(e){
+    progress = {};
+  }
+}
+
+function exportProgress(){
+  const blob = new Blob([JSON.stringify(progress,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'roadmap-progress.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importProgress(file){
+  const reader = new FileReader();
+  reader.onload = async (e)=>{
+    try{
+      const parsed = JSON.parse(e.target.result);
+      progress = parsed;
+      await saveProgress();
+      render();
+      if(currentId) openPanel(currentId);
+    }catch(err){
+      alert('That file could not be read as a progress backup.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+async function resetAll(){
+  progress = {};
+  await saveProgress();
+  render();
+  if(currentId) openPanel(currentId);
+}
+
+document.getElementById('panelClose').addEventListener('click', closePanel);
+document.getElementById('scrim').addEventListener('click', closePanel);
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if(confirm('Clear all checked-off progress? This cannot be undone.')) resetAll();
+});
+document.getElementById('exportBtn').addEventListener('click', exportProgress);
+document.getElementById('importBtn').addEventListener('click', ()=>{
+  document.getElementById('importInput').click();
+});
+document.getElementById('importInput').addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if(file) importProgress(file);
+  e.target.value = '';
+});
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closePanel(); });
+
+(async function init(){
+  await loadProgress();
+  render();
+})();
+</script>
+</body>
+</html>
