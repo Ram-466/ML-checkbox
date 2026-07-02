@@ -2,6 +2,8 @@
 
 An interactive, single-file roadmap for going from zero programming experience to a **Machine Learning Engineer** or **Software Engineer** job. It's a static website — no backend, no database, no build step — just one HTML file you can open locally or host for free on GitHub Pages.
 
+🔗 **Live site:** https://ram-466.github.io/ML-checkbox/
+
 ## What it is
 
 The roadmap is organized into four stages:
